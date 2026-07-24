@@ -34,45 +34,6 @@
             overflow-x: hidden;
         }
 
-        /* --- BACKGROUND SLIDER --- */
-        .bg-slider {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background-color: #000;
-        }
-
-        .bg-slider .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            animation: fadeAnimation 25s infinite linear;
-            /* Escurece as fotos para o texto não sumir */
-            filter: brightness(0.35) contrast(1.1);
-        }
-
-        .bg-slider .slide:nth-child(1) { animation-delay: 0s; }
-        .bg-slider .slide:nth-child(2) { animation-delay: 5s; }
-        .bg-slider .slide:nth-child(3) { animation-delay: 10s; }
-        .bg-slider .slide:nth-child(4) { animation-delay: 15s; }
-        .bg-slider .slide:nth-child(5) { animation-delay: 20s; }
-
-        @keyframes fadeAnimation {
-            0% { opacity: 0; transform: scale(1); }
-            5% { opacity: 1; }
-            20% { opacity: 1; }
-            25% { opacity: 0; transform: scale(1.05); }
-            100% { opacity: 0; }
-        }
-        /* ------------------------- */
 
         .container {
             max-width: 900px;
@@ -243,6 +204,41 @@
             border-radius: 0 8px 8px 0;
         }
 
+        .photo-carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding: 1rem 0 2rem 0;
+            margin-bottom: 2rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--surface-color);
+        }
+        
+        .photo-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .photo-carousel::-webkit-scrollbar-track {
+            background: var(--surface-color);
+            border-radius: 4px;
+        }
+        .photo-carousel::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .photo-carousel img {
+            height: 350px;
+            width: auto;
+            border-radius: 12px;
+            scroll-snap-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            object-fit: cover;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
         /* Animations */
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-20px); }
@@ -260,14 +256,7 @@
 </head>
 <body>
 
-    <!-- Fundo de Fotos Dinâmico -->
-    <div class="bg-slider">
-        <div class="slide" style="background-image: url('Foto1.jpg')"></div>
-        <div class="slide" style="background-image: url('Foto2.jpg')"></div>
-        <div class="slide" style="background-image: url('Foto3.jpg')"></div>
-        <div class="slide" style="background-image: url('Foto4.jpg')"></div>
-        <div class="slide" style="background-image: url('Foto5.jpg')"></div>
-    </div>
+
 
     <div class="container">
         <header>
@@ -275,6 +264,14 @@
             <h1>Motoboy de Dia.<br><span>Desenvolvedor de Noite.</span></h1>
             <p class="subtitle">Vinícius Albino — vinicusalbino007@gmail.com</p>
         </header>
+
+        <div class="photo-carousel">
+            <img src="Foto1.jpg" alt="Trabalho em casal" class="delay-1">
+            <img src="Foto2.jpg" alt="Constância na Academia" class="delay-1">
+            <img src="Foto3.jpg" alt="Trabalho de entregador" class="delay-2">
+            <img src="Foto4.jpg" alt="Reconhecimento Facial" class="delay-2">
+            <img src="Foto5.jpg" alt="Moto no corre" class="delay-3">
+        </div>
 
         <section class="card delay-1">
             <h2>O perfil exato que vocês procuram</h2>
