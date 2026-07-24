@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinícius Albino - Desenvolvedor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --surface-color: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #3b82f6; /* Azul moderno */
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981; /* Verde sucesso */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND SLIDER --- */
+        .bg-slider {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-color: #000;
+        }
+
+        .bg-slider .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: fadeAnimation 25s infinite linear;
+            /* Escurece as fotos para o texto não sumir */
+            filter: brightness(0.35) contrast(1.1);
+        }
+
+        .bg-slider .slide:nth-child(1) { animation-delay: 0s; }
+        .bg-slider .slide:nth-child(2) { animation-delay: 5s; }
+        .bg-slider .slide:nth-child(3) { animation-delay: 10s; }
+        .bg-slider .slide:nth-child(4) { animation-delay: 15s; }
+        .bg-slider .slide:nth-child(5) { animation-delay: 20s; }
+
+        @keyframes fadeAnimation {
+            0% { opacity: 0; transform: scale(1); }
+            5% { opacity: 1; }
+            20% { opacity: 1; }
+            25% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 0; }
+        }
+        /* ------------------------- */
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        h1 span {
+            display: block;
+            background: linear-gradient(to right, var(--primary), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #fff;
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .card {
+            background: rgba(10, 10, 12, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out backwards;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .card h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #fff;
+        }
+
+        .card h2::before {
+            content: '';
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stack-item {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stack-item font {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+        }
+
+        .links-grid {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            background: rgba(59, 130, 246, 0.05);
+            padding: 1rem 1rem 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+
+    <!-- Fundo de Fotos Dinâmico -->
+    <div class="bg-slider">
+        <div class="slide" style="background-image: url('foto1.jpg')"></div>
+        <div class="slide" style="background-image: url('foto2.jpg')"></div>
+        <div class="slide" style="background-image: url('foto3.jpg')"></div>
+        <div class="slide" style="background-image: url('foto4.jpg')"></div>
+        <div class="slide" style="background-image: url('foto5.jpg')"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="tag">Candidatura Diferente</div>
+            <h1>Motoboy de Dia.<br><span>Desenvolvedor de Noite.</span></h1>
+            <p class="subtitle">Vinícius Albino — vinicusalbino007@gmail.com</p>
+        </header>
+
+        <section class="card delay-1">
+            <h2>O perfil exato que vocês procuram</h2>
+            <p>Vocês disseram que procuram alguém que constrói projetos, usa IA, aprende rápido, gosta de resolver problemas e tem <strong>senso de dono</strong>. Não procuram quem busca conforto.</p>
+            
+            <div class="quote">
+                "O motoboy paga minhas contas. O desenvolvedor está construindo meu futuro."
+            </div>
+            
+            <p>Hoje trabalho como motoboy no centro de São Paulo. Esse trabalho paga minhas contas, ajuda a construir o sonho do primeiro apartamento com minha noiva e financia minha transição para a tecnologia. As duas coisas exigem: <strong>planejamento, disciplina e constância.</strong></p>
+            <p style="margin-top: 1rem;">Eu poderia continuar onde estou, mas escolhi construir coisas com impacto. Ninguém me pediu para programar, eu simplesmente comecei.</p>
+        </section>
+
+        <section class="card delay-2">
+            <h2>Arquitetura & Código (Whiteboard)</h2>
+            <p>Vocês valorizam quem *shippa código de produção desde a primeira semana*. Para provar minha capacidade, gravei este pitch técnico (2 min) desenhando a arquitetura do meu repositório privado na lousa.</p>
+            
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="https://youtube.com/shorts/LFq84rITlHc?feature=share" target="_blank" class="btn btn-primary" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; width: 100%; justify-content: center;">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    Assistir ao Vídeo da Arquitetura (2 min)
+                </a>
+            </div>
+        </section>
+
+        <section class="card delay-3">
+            <h2>O Projeto & Stack (Alinhamento 100%)</h2>
+            <p>Atualmente desenvolvendo um aplicativo de promoções para supermercados, com arquitetura própria e documentação técnica. A stack bate exatamente com o que vocês usam:</p>
+            
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <font>📦 Backend</font>
+                    <div>Python (FastAPI)</div>
+                </div>
+                <div class="stack-item">
+                    <font>📱 Frontend</font>
+                    <div>React Native</div>
+                </div>
+                <div class="stack-item">
+                    <font>🗄️ Banco</font>
+                    <div>PostgreSQL</div>
+                </div>
+                <div class="stack-item">
+                    <font>🤖 IA Multiplicadora</font>
+                    <div>Uso contínuo de LLMs</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="links-grid delay-3">
+            <a href="https://github.com/Albino-V" target="_blank" class="btn btn-primary">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Ver GitHub
+            </a>
+            <a href="https://br.linkedin.com/in/vin%C3%ADcius-albino-1738571ab" target="_blank" class="btn btn-outline">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                Conectar no LinkedIn
+            </a>
+            <a href="mailto:vinicusalbino007@gmail.com" class="btn btn-outline">
+                ✉️ Enviar E-mail
+            </a>
+        </div>
+    </div>
+</body>
+</html>
